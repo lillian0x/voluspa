@@ -17,10 +17,12 @@
     supportSystems = import systems;
     forAllSystems = nixpkgs.lib.genAttrs supportSystems;
     pkgsFor = system: import nixpkgs {inherit system;};
-    mkPreCommitCheck = system:
+    mkPreCommitCheck = system: let
+      pkgs = pkgsFor system;
+    in
       git-hooks.lib.${system}.run {
         src = ./.;
-        excludes = ["gotk-components\\.yaml$"];
+        excludes = ["gotk-components\\.yaml$" "gotk-sync\\.yaml$"];
         hooks = {
           alejandra = {
             enable = true;
@@ -34,8 +36,10 @@
           kube-linter = {
             enable = true;
             name = "kube-linter";
-            entry = "${(pkgsFor system).kube-linter}/bin/kube-linter lint .";
-            excludes = ["clusters/\\w{1,}/flux-system/gotk-components.yaml"];
+            entry = "${nixpkgs.lib.getExe' pkgs.kube-linter "kube-linter"} lint .";
+            excludes = [
+              "clusters/\\w{1,}/flux-system/gotk-components.yaml"
+            ];
             language = "unsupported";
             pass_filenames = false;
             files = "\\.ya?ml$";
