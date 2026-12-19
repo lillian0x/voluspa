@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloudflare-ddns
+  namespace: cloudflare-ddns
+  labels:
+    app: cloudflare-ddns
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: cloudflare-ddns
+  template:
+    metadata:
+      labels:
+        app: cloudflare-ddns
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: cloudflare-ddns
+          image: favonia/cloudflare-ddns:1.18.0
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: cloudflare-ddns-env
+          env:
+            - name: CLOUDFLARE_API_TOKEN_FILE
+              value: /run/secrets/cloudflare_api_token
+          resources:
+            requests:
+              cpu: "10m"
+              memory: "32Mi"
+            limits:
+              memory: "64Mi"
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: api-token
+              mountPath: /run/secrets/cloudflare_api_token
+              subPath: token
+              readOnly: true
+      volumes:
+        - name: api-token
+          secret:
+            secretName: cloudflare-ddns-token
+            defaultMode: 0400
