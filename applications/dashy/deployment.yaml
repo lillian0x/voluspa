@@ -26,7 +26,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: dashy
-          image: lissy93/dashy:4.10.4@sha256:81813f4ed4fc18dd57e2e28658c0c7224177dfba976bfcdb276f353f497ee2e3
+          image: lissy93/dashy:4.10.6@sha256:694b0db70c474e7fda606a663b6f22fbb7226eb1df8cbee4c361a23cc4688112
           resources:
             requests:
               memory: 32Mi
