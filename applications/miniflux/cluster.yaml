@@ -13,7 +13,7 @@ spec:
       isWALArchiver: true
       parameters:
         barmanObjectName: rustfs-store
-        serverName: miniflux-db-restored
+        serverName: miniflux-db-pg19
   resources:
     requests:
       cpu: 100m
@@ -42,17 +42,14 @@ spec:
     appArmorProfile:
       type: Unconfined
   bootstrap:
-    initdb:
+    recovery:
       database: miniflux
       owner: miniflux
-      # recovery:
-      #   database: miniflux
-      #   owner: miniflux
-      #   source: miniflux-db-source
+      source: miniflux-db-source
   externalClusters:
     - name: miniflux-db-source
       plugin:
         name: barman-cloud.cloudnative-pg.io
         parameters:
           barmanObjectName: rustfs-store
-          serverName: miniflux-db
+          serverName: miniflux-db-pg19
