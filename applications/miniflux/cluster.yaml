@@ -13,7 +13,7 @@ spec:
       isWALArchiver: true
       parameters:
         barmanObjectName: rustfs-store
-        serverName: miniflux-db
+        serverName: miniflux-db-restored
   resources:
     requests:
       cpu: 100m
