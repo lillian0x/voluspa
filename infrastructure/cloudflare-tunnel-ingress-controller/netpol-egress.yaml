@@ -38,11 +38,7 @@ spec:
   egress:
     - to:
         - ipBlock:
-            cidr: 192.168.0.102/32
-        - ipBlock:
-            cidr: 192.168.0.108/32
-        - ipBlock:
-            cidr: 192.168.0.110/32
+            cidr: 192.168.0.0/24
       ports:
         - protocol: TCP
           port: 6443
