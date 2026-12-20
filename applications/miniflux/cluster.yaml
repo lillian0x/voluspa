@@ -42,10 +42,13 @@ spec:
     appArmorProfile:
       type: Unconfined
   bootstrap:
-    recovery:
+    initdb:
       database: miniflux
       owner: miniflux
-      source: miniflux-db-source
+      # recovery:
+      #   database: miniflux
+      #   owner: miniflux
+      #   source: miniflux-db-source
   externalClusters:
     - name: miniflux-db-source
       plugin:

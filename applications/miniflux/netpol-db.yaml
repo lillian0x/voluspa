@@ -48,7 +48,11 @@ spec:
   egress:
     - to:
         - ipBlock:
-            cidr: 192.168.0.103/32
+            cidr: 192.168.0.102/32
+        - ipBlock:
+            cidr: 192.168.0.108/32
+        - ipBlock:
+            cidr: 192.168.0.110/32
       ports:
         - {protocol: TCP, port: 6443}
     - to:
@@ -58,6 +62,12 @@ spec:
       ports:
         - {protocol: TCP, port: 5432}
         - {protocol: TCP, port: 8000}
+    - ports:
+        - port: 443
+          protocol: TCP
+      to:
+        - ipBlock:
+            cidr: 10.43.0.1/32
     - to:
         - ipBlock:
             cidr: 192.168.10.104/32
