@@ -22,25 +22,6 @@ spec:
     resources:
       requests: {cpu: 10m, memory: 32Mi}
       limits: {memory: 128Mi}
-    provider:
-      name: webhook
-      webhook:
-        image:
-          repository: ghcr.io/muhlba91/external-dns-provider-adguard
-          tag: v11.2.2@sha256:1468dcbb2f5c180493791ffa8a539ac6de747798110ac7be67850c227102512d
-        resources:
-          requests: {cpu: 10m, memory: 32Mi}
-          limits: {memory: 128Mi}
-        env:
-          - name: ADGUARD_URL
-            valueFrom:
-              secretKeyRef: {name: adguard-configuration, key: url}
-          - name: ADGUARD_USER
-            valueFrom:
-              secretKeyRef: {name: adguard-configuration, key: user}
-          - name: ADGUARD_PASSWORD
-            valueFrom:
-              secretKeyRef: {name: adguard-configuration, key: password}
     sources:
       - service
     logLevel: info
