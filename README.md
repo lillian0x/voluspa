@@ -3,8 +3,8 @@
 This repository is managed declaratively with personal homelab powered by kubernetes and fluxcd.
 
 > [!WARNING]
-> This is a personal learning projoct.
-> Not intended for production use, so Use at your own risk.
+> This is a personal learning project.
+> Not intended for production use, so use at your own risk.
 
 ## Architecture
 
@@ -32,12 +32,12 @@ flowchart LR
 
 ```text
 .
-├── applications/        # End-user apps (Miniflux, dashy, ...)
+├── applications/        # End-user apps (Miniflux, Dashy, ...)
 ├── infrastructure/      # Cluster services (Longhorn, monitoring, Cloudflare, ...)
 └── platform/            # Shared services (Pocket-ID, ...)
 ```
 
-## Boot strap command
+## Bootstrap command
 
 ``` bash
 flux bootstrap github --owner=lillian0x --repository=voluspa --branch=main --path=./clusters/midgard --personal --token-auth
